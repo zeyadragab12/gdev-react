@@ -2,32 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- Theme tokens (RGB triplets, consumed by tailwind.config.js) ----------
+   Light is the default. .theme-dark re-declares them so a section (hero, footer,
+   photo overlays) can stay white-on-black inside a light page. */
+:root {
+  --c-bg: 255 255 255;
+  --c-soft: 255 255 255;
+  --c-fg: 10 10 10;
+  --c-muted: 115 115 115;
+  color-scheme: light;
+}
+.theme-dark {
+  --c-bg: 0 0 0;
+  --c-soft: 10 10 10;
+  --c-fg: 245 244 240;
+  --c-muted: 166 164 163;
+  color-scheme: dark;
+  color: rgb(var(--c-fg));
+}
+
+.theme-light {
+  --c-bg: 255 255 255;
+  --c-soft: 245 245 243;
+  --c-fg: 10 10 10;
+  --c-muted: 115 115 115;
+  color-scheme: light;
+  color: rgb(var(--c-fg));
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
+  background-color: rgb(var(--c-bg));
+  color: rgb(var(--c-fg));
   -webkit-font-smoothing: antialiased;
-  font-weight: 600;
+  font-weight: 400;
 }
 
-/* weights: headings bold, body text semibold (overrides the thin/light utilities used in markup) */
-.font-thin,
-.font-extralight,
-.font-light,
-.font-normal {
-  font-weight: 600 !important;
-}
-h1,
-h2,
-h3,
-h4,
-h1.font-thin, h2.font-thin, h3.font-thin,
+/* weights: regular body, light display headings, softer labels */
 h1.font-extralight, h2.font-extralight, h3.font-extralight,
-h1.font-light, h2.font-light, h3.font-light,
-h1.font-normal, h2.font-normal, h3.font-normal {
-  font-weight: 700 !important;
-}
+h1.font-thin, h2.font-thin, h3.font-thin,
+h1.font-light, h2.font-light, h3.font-light { font-weight: 300; }
+.font-semibold { font-weight: 500; }
+.font-bold { font-weight: 600; }
 
 /* hide horizontal-scroll scrollbars on the project showcase */
 .no-scrollbar {
@@ -119,25 +138,27 @@ h1.font-normal, h2.font-normal, h3.font-normal {
 /* scroll-in reveals (see useReveal in Home.jsx) */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 900ms ease, transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(10px);
+  transition: opacity 1100ms ease, transform 1300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal-img {
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 1400ms cubic-bezier(0.76, 0, 0.24, 1);
+  opacity: 0;
+  transform: scale(1.025);
+  transition: opacity 1400ms ease, transform 1800ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .is-visible .reveal {
   opacity: 1;
   transform: none;
 }
 .is-visible .reveal-img {
-  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: none;
 }
 /* project hero: staggered entrance (delay set per element) */
 .hero-rise {
   opacity: 0;
-  transform: translateY(24px);
-  animation: hero-rise 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform: translateY(12px);
+  animation: hero-rise 1300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 @keyframes hero-rise {
   to { opacity: 1; transform: none; }
@@ -153,36 +174,16 @@ h1.font-normal, h2.font-normal, h3.font-normal {
   .reveal-img {
     opacity: 1;
     transform: none;
-    clip-path: none;
     transition: none;
   }
 }
 
-/* lead card: shake + glow ring once every 4s to invite a click */
-.lead-nudge {
-  animation: lead-nudge 4s ease-in-out 1.2s infinite;
-}
-@keyframes lead-nudge {
-  0%, 18%, 100% { transform: none; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9), 0 0 0 0 rgba(245, 244, 240, 0); }
-  2%  { transform: translateX(-7px) rotate(-1deg); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9), 0 0 0 0 rgba(245, 244, 240, 0.5); }
-  4%  { transform: translateX(7px) rotate(1deg); }
-  6%  { transform: translateX(-6px) rotate(-0.8deg); }
-  8%  { transform: translateX(6px) rotate(0.8deg); }
-  10% { transform: translateX(-3px); }
-  12% { transform: translateX(3px); }
-  14% { transform: none; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9), 0 0 0 14px rgba(245, 244, 240, 0); }
-}
-.lead-nudge:hover { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  .lead-nudge { animation: none; }
-}
-
 /* lead popup entrance */
 .lead-pop {
-  animation: lead-pop 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: lead-pop 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes lead-pop {
-  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -295,3 +296,19 @@ h1.font-normal, h2.font-normal, h3.font-normal {
 /* frame */
 [data-mp-frame="framed"] .mp-frame::after { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mp-accent, #f5f4f0) 45%, transparent), inset 0 0 140px rgba(0, 0, 0, 0.6); }
 [data-mp-frame="framed"][data-mp-image="paper"] .mp-frame::after { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mp-accent, #f5f4f0) 60%, transparent), inset 0 0 120px rgba(120, 100, 60, 0.25); }
+
+/* map hover tip (project / destination pins) */
+.gd-tip .mapboxgl-popup-content {
+  padding: 8px 12px;
+  border-radius: 2px;
+  background: rgba(10, 10, 10, 0.92);
+  color: #f5f4f0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.gd-tip .mapboxgl-popup-content strong { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
+.gd-tip .mapboxgl-popup-content span { display: block; margin-top: 2px; font-size: 11px; opacity: 0.7; }
+.gd-tip.mapboxgl-popup-anchor-top .mapboxgl-popup-tip { border-bottom-color: rgba(10, 10, 10, 0.92); }
+.gd-tip.mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip { border-top-color: rgba(10, 10, 10, 0.92); }
+.gd-tip.mapboxgl-popup-anchor-left .mapboxgl-popup-tip { border-right-color: rgba(10, 10, 10, 0.92); }
+.gd-tip.mapboxgl-popup-anchor-right .mapboxgl-popup-tip { border-left-color: rgba(10, 10, 10, 0.92); }

@@ -7,7 +7,7 @@ import AmenityIcon from '../components/AmenityIcon.jsx';
 import useReveal from '../hooks/useReveal.js';
 import MasterPlanSection from '../components/masterplan/MasterPlanSection.jsx';
 import useAnimatedViewBox from '../components/masterplan/useAnimatedViewBox.js';
-import { DESTINATIONS, PROJECTS, getProject, projectPath } from '../data/projects.js';
+import { DESTINATIONS, PROJECTS, formatBua, formatEgp, getProject, projectPath } from '../data/projects.js';
 
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
@@ -15,8 +15,10 @@ const SECTIONS = [
   { id: 'amenities', label: 'Amenities' },
   { id: 'residences', label: 'Residences' },
   { id: 'masterplan', label: 'Master Plan' },
+  { id: 'phases', label: 'Phases', needs: 'realPhases' },
   { id: 'gallery', label: 'Gallery' },
 ];
+const sectionsFor = (project) => SECTIONS.filter((s) => !s.needs || project[s.needs]?.length);
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -33,19 +35,19 @@ function Eyebrow({ children, className = '' }) {
 function Hero({ project, region }) {
   const facts = [
     ['Location', `${project.location}, Egypt`],
-    ['Destination', region],
     ['Concept', project.category],
-    ['Residences', `${project.units.length} Types`],
+    ['Starting from', project.startingPrice ? formatEgp(project.startingPrice) : 'On request'],
+    ['Built-up area', project.bua ? formatBua(project.bua) : 'On request'],
   ];
 
   return (
-    <section className="relative h-[100svh] min-h-[640px] overflow-hidden">
+    <section className="theme-dark relative h-[100svh] min-h-[640px] overflow-hidden">
       <div
         key={project.key}
         className="absolute inset-0 bg-cover bg-center animate-kenburns"
         style={{ backgroundImage: `url('${project.image}')` }}
       />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.1)_35%,rgba(0,0,0,0.35)_65%,#000_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.1)_35%,rgba(0,0,0,0.4)_65%,rgba(0,0,0,0.78)_100%)]" />
 
       <div className="relative h-full flex flex-col justify-end px-5 md:px-16 pb-8 md:pb-12">
         <nav className="hero-rise absolute top-28 md:top-36 left-5 md:left-16 flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase text-white/60">
@@ -77,6 +79,47 @@ function Hero({ project, region }) {
   );
 }
 
+// ---------- Real phases & pricing (from Salesforce) ----------
+function PhasesPricing({ project }) {
+  const ref = useReveal();
+  const groups = [];
+  project.realPhases.forEach((p) => {
+    const g = groups.find((x) => x.name === p.group) ?? groups[groups.push({ name: p.group, rows: [] }) - 1];
+    g.rows.push(p);
+  });
+
+  return (
+    <section id="phases" ref={ref} className="scroll-mt-24 px-5 md:px-16 py-20 md:py-[160px] border-t border-glass">
+      <Eyebrow className="reveal">Phases &amp; Pricing</Eyebrow>
+      <h2 className="reveal [transition-delay:120ms] text-[30px] md:text-[52px] font-extralight uppercase tracking-[0.04em] leading-[1.1] mb-10 md:mb-14">
+        Every <span className="text-champagne/55">phase</span>
+      </h2>
+
+      <div className="reveal [transition-delay:200ms] max-w-[1100px]">
+        {groups.map((g) => (
+          <div key={g.name} className="mb-10 last:mb-0">
+            {g.name && <div className="text-[11px] font-semibold tracking-[0.28em] uppercase text-champagne/80 mb-3">{g.name}</div>}
+            <div className="hidden md:grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-6 pb-3 border-b border-glass-strong text-[10px] tracking-[0.24em] uppercase text-white/40">
+              <span>Phase</span><span>Starting from</span><span>Built-up area</span><span>Available from</span>
+            </div>
+            {g.rows.map((p) => (
+              <div key={p.name} className="grid grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-x-6 gap-y-1 py-5 border-b border-glass">
+                <span className="col-span-2 md:col-span-1 text-base font-light uppercase tracking-[0.1em]">{p.name}</span>
+                <span className="text-sm font-light text-champagne"><span className="md:hidden text-white/40 mr-2">From</span>{formatEgp(p.startingPrice)}</span>
+                <span className="text-sm font-light text-white/70">{formatBua(p.bua)}</span>
+                <span className="text-sm font-light text-white/70"><span className="md:hidden text-white/40 mr-2">Available</span>{p.availableFrom ? formatEgp(p.availableFrom) : 'Enquire'}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+        <p className="mt-8 text-xs font-light text-white/40 leading-relaxed">
+          Prices are indicative, in EGP, and subject to change. Built-up area is gross BUA.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 // ---------- Floating section nav ----------
 function SectionNav({ project }) {
   const [visible, setVisible] = useState(false);
@@ -91,7 +134,7 @@ function SectionNav({ project }) {
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
     );
-    SECTIONS.forEach((s) => {
+    sectionsFor(project).forEach((s) => {
       const el = document.getElementById(s.id);
       if (el) observer.observe(el);
     });
@@ -107,8 +150,8 @@ function SectionNav({ project }) {
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6 pointer-events-none'
       }`}
     >
-      <nav className="flex items-center gap-1 p-1.5 rounded-full bg-obsidian/75 backdrop-blur-xl border border-glass-strong shadow-[0_20px_60px_-10px_rgba(0,0,0,0.8)] overflow-x-auto no-scrollbar">
-        {SECTIONS.map((s) => (
+      <nav className="flex items-center gap-1 p-1.5 rounded-full bg-obsidian/75 backdrop-blur-xl border border-glass-strong shadow-[0_20px_60px_-10px_rgba(0,0,0,0.22)] overflow-x-auto no-scrollbar">
+        {sectionsFor(project).map((s) => (
           <a
             key={s.id}
             href={`#${s.id}`}
@@ -227,7 +270,7 @@ function LifestyleRow({ item, index }) {
 function Lifestyle({ project }) {
   const ref = useReveal();
   return (
-    <section id="lifestyle" className="scroll-mt-24 px-5 md:px-16 py-20 md:py-[160px] bg-obsidian">
+    <section id="lifestyle" className="scroll-mt-24 px-5 md:px-16 py-20 md:py-[160px] border-t border-glass">
       <div ref={ref} className="text-center mb-16 md:mb-28">
         <Eyebrow className="reveal justify-center">Lifestyle</Eyebrow>
         <h2 className="reveal [transition-delay:120ms] text-[30px] md:text-[56px] font-extralight uppercase tracking-[0.04em] leading-[1.1]">
@@ -289,7 +332,7 @@ function Residences({ project }) {
   const unit = project.units[active];
 
   return (
-    <section id="residences" ref={ref} className="scroll-mt-24 px-5 md:px-16 py-20 md:py-[160px] bg-obsidian">
+    <section id="residences" ref={ref} className="scroll-mt-24 px-5 md:px-16 py-20 md:py-[160px] border-t border-glass">
       <Eyebrow className="reveal">Residences</Eyebrow>
       <h2 className="reveal [transition-delay:120ms] text-[30px] md:text-[52px] font-extralight uppercase tracking-[0.04em] leading-[1.1] mb-10 md:mb-14">
         Choose your <span className="text-champagne/55">residence</span>
@@ -323,7 +366,6 @@ function Residences({ project }) {
               style={{ backgroundImage: `url('${u.image}')` }}
             />
           ))}
-          <div className="absolute inset-3 md:inset-4 border border-champagne/20 pointer-events-none" />
         </div>
 
         <div key={unit.type} className="animate-fade-up">
@@ -460,7 +502,7 @@ function MasterPlan({ project }) {
   return (
     <section id="masterplan" ref={ref} className="scroll-mt-24 px-5 md:px-16 py-20 md:py-[160px]">
       <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-12 lg:gap-20 items-center">
-        <div className="reveal-img relative rounded-[2px] border border-glass bg-[#060606] p-4 md:p-8 overflow-hidden">
+        <div className="theme-dark reveal-img relative rounded-[2px] border border-glass bg-[#060606] p-4 md:p-8 overflow-hidden">
           <svg viewBox={viewBox} className="w-full h-auto" role="img" aria-label={`Illustrative master plan of ${project.name}`}>
             <defs>
               <pattern id="plan-grid" width="25" height="25" patternUnits="userSpaceOnUse">
@@ -578,7 +620,7 @@ function Lightbox({ images, index, onClose, onMove }) {
   const arrow = 'absolute top-1/2 -translate-y-1/2 w-12 h-12 md:w-14 md:h-14 rounded-full border border-glass-strong flex items-center justify-center text-champagne hover:bg-champagne hover:text-black transition-colors';
 
   return (
-    <div className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex items-center justify-center animate-fade-in" role="dialog" aria-modal="true" onClick={onClose}>
+    <div className="theme-dark fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex items-center justify-center animate-fade-in" role="dialog" aria-modal="true" onClick={onClose}>
       <img
         key={img.src}
         src={img.src}
@@ -604,7 +646,7 @@ function Gallery({ project }) {
   const images = project.gallery;
 
   return (
-    <section id="gallery" ref={ref} className="scroll-mt-24 px-5 md:px-16 py-20 md:py-[160px] bg-obsidian">
+    <section id="gallery" ref={ref} className="scroll-mt-24 px-5 md:px-16 py-20 md:py-[160px] border-t border-glass">
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
         <div>
           <Eyebrow className="reveal">Gallery</Eyebrow>
@@ -621,7 +663,7 @@ function Gallery({ project }) {
             key={img.src + i}
             type="button"
             onClick={() => setOpen(i)}
-            className={`reveal group relative overflow-hidden text-left ${BENTO[i % BENTO.length]}`}
+            className={`theme-dark reveal group relative overflow-hidden text-left ${BENTO[i % BENTO.length]}`}
             style={{ transitionDelay: `${150 + i * 80}ms` }}
           >
             <div
@@ -629,7 +671,6 @@ function Gallery({ project }) {
               style={{ backgroundImage: `url('${img.src}')` }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0 opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="absolute inset-3 border border-champagne/0 group-hover:border-champagne/40 transition-colors duration-500" />
             <div className="absolute left-5 bottom-4 md:left-7 md:bottom-6 flex items-center gap-3 text-[10px] md:text-[11px] tracking-[0.24em] uppercase text-white/80">
               <span className="text-champagne tabular-nums">{pad(i + 1)}</span>
               {img.caption}
@@ -657,7 +698,7 @@ function Gallery({ project }) {
 function NextProject({ project }) {
   const next = PROJECTS[(PROJECTS.findIndex((p) => p.key === project.key) + 1) % PROJECTS.length];
   return (
-    <Link to={projectPath(next.key)} className="group relative block h-[360px] md:h-[520px] overflow-hidden">
+    <Link to={projectPath(next.key)} className="theme-dark group relative block h-[360px] md:h-[520px] overflow-hidden">
       <div
         className="absolute inset-0 bg-cover bg-center transition-transform duration-[1800ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
         style={{ backgroundImage: `url('${next.image}')` }}
@@ -700,6 +741,7 @@ export default function ProjectDetail() {
       <Amenities project={project} />
       <Residences project={project} />
       {project.plan ? <MasterPlanSection plan={project.plan} /> : <MasterPlan project={project} />}
+      {project.realPhases?.length > 0 && <PhasesPricing project={project} />}
       <Gallery project={project} />
       <ContactCta title={`Interested in ${project.name}? Let’s arrange a private consultation.`} image={project.image} />
       <NextProject project={project} />

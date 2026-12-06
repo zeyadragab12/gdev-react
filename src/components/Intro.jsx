@@ -46,7 +46,7 @@ export default function Intro({ onDone }) {
       {/* entry: white rises first, silver follows, black last; exit: all leave together */}
       <div
         aria-hidden="true"
-        className={`intro-curtain fixed inset-0 z-[98] bg-white ${exitClass}`}
+        className={`intro-curtain fixed inset-0 z-[98] bg-[#ffffff] ${exitClass}`}
         style={{ ...vars, '--delay': '0ms' }}
       />
       <div
@@ -56,7 +56,7 @@ export default function Intro({ onDone }) {
       />
     <div
       aria-hidden="true"
-      className={`intro-curtain fixed inset-0 z-[100] flex items-center justify-center bg-black ${exitClass}`}
+      className={`intro-curtain fixed inset-0 z-[100] theme-dark flex items-center justify-center bg-black ${exitClass}`}
       style={{ ...vars, '--delay': `${LAYER_STAGGER * 2}ms` }}
     >
       <div className={`intro-content text-center ${phase === 'exit' ? 'intro-content--exit' : ''}`}>

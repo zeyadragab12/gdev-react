@@ -157,7 +157,7 @@ export default function ProjectSelect({ name = 'project', label, labelClass }) {
           aria-activedescendant={`${id}-opt-${active}`}
           onKeyDown={onListKeyDown}
           style={{ maxHeight: PANEL_MAX }}
-          className={`absolute z-20 left-0 right-0 overflow-y-auto no-scrollbar outline-none py-2 bg-[#0e0e0e]/95 backdrop-blur-xl border border-glass-strong shadow-[0_30px_70px_-15px_rgba(0,0,0,0.95)] ${
+          className={`absolute z-20 left-0 right-0 overflow-y-auto no-scrollbar outline-none py-2 bg-black/95 backdrop-blur-xl border border-glass-strong shadow-[0_30px_70px_-15px_rgba(0,0,0,0.95)] ${
             upward ? 'bottom-full mb-2 origin-bottom' : 'top-full mt-2 origin-top'
           } ${state === 'closing' ? 'select-panel-out' : 'select-panel-in'}`}
         >

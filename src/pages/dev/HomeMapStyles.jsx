@@ -16,7 +16,8 @@ const GROUPS = [
       ['mapbox://styles/mapbox/satellite-v9', 'Satellite, clean', 'Imagery only, no roads or labels'],
       ['mapbox://styles/mapbox/dark-v11', 'Dark', 'Black vector map, very on-brand'],
       ['mapbox://styles/mapbox/navigation-night-v1', 'Night', 'Dark blue-grey with road detail'],
-      ['mapbox://styles/mapbox/light-v11', 'Light', 'Pale grey map'],
+      ['mapbox://styles/mapbox/light-v11', 'Light', 'Pale grey map, no traffic'],
+      ['mapbox://styles/mapbox/standard', 'Standard (day / dusk / night)', 'Modern map with a Light preset control below'],
       ['mapbox://styles/mapbox/outdoors-v12', 'Terrain', 'Topographic, shows the coast and desert'],
     ],
   },
@@ -64,6 +65,54 @@ const GROUPS = [
   },
 ];
 
+const EXTRA_GROUPS = [
+  {
+    key: 'lightPreset', title: 'Light preset', note: 'Only for the Standard base map',
+    options: [
+      ['day', 'Day', 'Bright'],
+      ['dawn', 'Dawn', 'Soft warm light'],
+      ['dusk', 'Dusk', 'Evening'],
+      ['night', 'Night', 'Dark'],
+    ],
+  },
+  {
+    key: 'limit', title: 'Allowed area', note: 'Visitors can only pan and zoom inside this box',
+    options: [
+      ['free', 'Whole world', 'No limit (current)'],
+      ['start', 'Start view is the limit', 'The opening view is the furthest out. Use the two choices below for what it shows and how far people can move'],
+      ['egypt', 'Egypt', 'The whole country'],
+      ['coast', 'North coast + Cairo + Sokhna', 'Northern Egypt only'],
+      ['projects_wide', 'Around my projects (wide)', 'About 1.5° margin'],
+      ['projects_tight', 'Around my projects (tight)', 'About 0.5° margin'],
+    ],
+  },
+];
+
+const START_GROUPS = [
+  {
+    key: 'startView', title: 'Opening view', note: 'Used when the allowed area is "Start view is the limit"',
+    options: [
+      ['north', 'Top half of Egypt', 'Mediterranean coast, Delta and Cairo'],
+      ['egypt', 'Whole of Egypt', 'The full country'],
+    ],
+  },
+  {
+    key: 'move', title: 'Moving around', note: 'Used when the allowed area is "Start view is the limit"',
+    options: [
+      ['north', 'Top half of Egypt only', 'Mediterranean coast, Delta, Cairo and Sokhna. The south cannot be reached'],
+      ['egypt', 'All of Egypt', 'Can pan south to Luxor and Aswan, never outside the country'],
+      ['fixed', 'Fixed', 'No panning until zoomed in, and only inside the opening view'],
+    ],
+  },
+];
+
+const HIDE = [
+  ['traffic', 'Traffic'],
+  ['poi', 'Places of interest (shops, restaurants)'],
+  ['transit', 'Transit (rail, ferry)'],
+  ['roads', 'Road names and numbers'],
+];
+
 const ACCENTS = [
   ['#F5F4F0', 'Champagne'],
   ['#D4B77A', 'Gold'],
@@ -73,13 +122,13 @@ const ACCENTS = [
   ['#8FB8FF', 'Sky'],
 ];
 
-const DEFAULTS = { base: GROUPS[0].options[0][0], tone: 'natural', planTone: 'original', area: 'fill', pins: 'dot', labels: 'caps', accent: '#F5F4F0' };
+const DEFAULTS = { base: GROUPS[0].options[0][0], tone: 'natural', planTone: 'original', area: 'fill', pins: 'dot', labels: 'caps', accent: '#F5F4F0', lightPreset: 'day', limit: 'free', startView: 'north', move: 'north', minZoom: 0, maxZoom: 22, hide: [] };
 
 const PRESETS = [
   ['Current', DEFAULTS],
   ['A · Dark & luxe', { base: 'mapbox://styles/mapbox/dark-v11', tone: 'natural', planTone: 'muted', area: 'glow', pins: 'ring', labels: 'large', accent: '#D4B77A' }],
   ['B · Muted satellite', { base: 'mapbox://styles/mapbox/satellite-streets-v12', tone: 'dark', planTone: 'muted', area: 'line', pins: 'bold', labels: 'title', accent: '#D4B77A' }],
-  ['C · Clean light', { base: 'mapbox://styles/mapbox/light-v11', tone: 'natural', planTone: 'original', area: 'solid', pins: 'dot', labels: 'title', accent: '#C48B5C' }],
+  ['C · Clean light', { base: 'mapbox://styles/mapbox/light-v11', tone: 'natural', planTone: 'original', area: 'solid', pins: 'dot', labels: 'title', accent: '#C48B5C', hide: ['traffic', 'poi', 'transit'], limit: 'projects_wide', minZoom: 5, maxZoom: 18 }],
 ];
 
 const load = () => {
@@ -140,7 +189,7 @@ export default function HomeMapStyles() {
   };
 
   const { base, ...rest } = s;
-  const look = useMemo(() => ({ base, ...rest }), [base, s.tone, s.planTone, s.area, s.pins, s.labels, s.accent]); // eslint-disable-line react-hooks/exhaustive-deps
+  const look = useMemo(() => ({ base, ...rest }), [base, s.tone, s.planTone, s.area, s.pins, s.labels, s.accent, s.lightPreset, s.limit, s.startView, s.move, s.minZoom, s.maxZoom, s.hide]); // eslint-disable-line react-hooks/exhaustive-deps
   const summary = JSON.stringify(s, null, 2);
   const copy = () => {
     navigator.clipboard?.writeText(summary);
@@ -177,6 +226,44 @@ export default function HomeMapStyles() {
         {GROUPS.map((g) => (
           <Group key={g.key} title={g.title} note={g.note} options={g.options} value={s[g.key]} onChange={(v) => set({ [g.key]: v })} />
         ))}
+
+        {[...EXTRA_GROUPS.slice(0, 2), ...START_GROUPS].map((g) => (
+          <Group key={g.key} title={g.title} note={g.note} options={g.options} value={s[g.key]} onChange={(v) => set({ [g.key]: v })} />
+        ))}
+
+        <fieldset className="mb-7">
+          <legend className="text-[11px] font-semibold tracking-[0.24em] uppercase text-white/45 mb-1">Hide on the map</legend>
+          <p className="text-[11px] text-white/30 mb-2">Traffic only exists on navigation styles; the rest work on every vector base map</p>
+          <div className="flex flex-col gap-1.5 mt-2">
+            {HIDE.map(([id, label]) => (
+              <label key={id} className="flex items-center gap-3 px-4 py-2.5 border border-white/10 hover:border-white/30 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={s.hide.includes(id)}
+                  onChange={(e) => set({ hide: e.target.checked ? [...s.hide, id] : s.hide.filter((x) => x !== id) })}
+                />
+                <span className="text-[13px] text-white">{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="mb-7">
+          <legend className="text-[11px] font-semibold tracking-[0.24em] uppercase text-white/45 mb-3">Zoom limits</legend>
+          {[['minZoom', 'Furthest out (min)'], ['maxZoom', 'Closest in (max)']].map(([k, label]) => (
+            <label key={k} className="block mb-4">
+              <span className="flex justify-between text-[12px] text-white/70 mb-1"><span>{label}</span><span>{s[k]}</span></span>
+              <input
+                type="range" min="0" max="22" step="0.5" value={s[k]} className="w-full"
+                onChange={(e) => {
+                  const v = Number(e.target.value);
+                  set(k === 'minZoom' ? { minZoom: Math.min(v, s.maxZoom) } : { maxZoom: Math.max(v, s.minZoom) });
+                }}
+              />
+            </label>
+          ))}
+          <p className="text-[11px] text-white/30">Min 0 / max 22 = no limit. With an allowed area, the map also cannot zoom out past that box.</p>
+        </fieldset>
 
         <fieldset className="mb-7">
           <legend className="text-[11px] font-semibold tracking-[0.24em] uppercase text-white/45 mb-3">Accent colour</legend>

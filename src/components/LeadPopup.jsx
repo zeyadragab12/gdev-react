@@ -29,14 +29,15 @@ const fieldClass =
 const labelClass = 'block text-[10px] font-semibold tracking-[0.2em] uppercase text-muted mb-1.5';
 
 // Lead capture, shown only once the visitor is engaged (scrolled ~60%, 30s on site, or
-// moving to leave on desktop). It appears as a non-blocking corner card; clicking it opens
-// the full modal. The card stays on screen and shakes every 4s to draw attention; it is only
+// moving to leave on desktop). It appears as a round logo button in the corner (no animation
+// beyond the fade-in); clicking it expands a card, and the card opens the full modal. It is only
 // hidden for 30 days once the visitor has submitted the form (remembered in localStorage).
 export default function LeadPopup({ ready }) {
   const { pathname } = useLocation();
   const [prompt, setPrompt] = useState(false);
   const [open, setOpen] = useState(false);
-  const [minimized, setMinimized] = useState(false);
+  // starts as the small round logo button; clicking it expands the card
+  const [minimized, setMinimized] = useState(true);
   const [closing, setClosing] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const firstFieldRef = useRef(null);
@@ -79,7 +80,7 @@ export default function LeadPopup({ ready }) {
     setClosing(true);
     setTimeout(() => {
       setOpen(false);
-      setMinimized(false);
+      setMinimized(true);
       setClosing(false);
       setPrompt(!submitted);
     }, 450);
@@ -114,17 +115,18 @@ export default function LeadPopup({ ready }) {
           type="button"
           onClick={() => setMinimized(false)}
           aria-label="Find your next address - request a call back"
-          className="fixed z-[80] bottom-4 right-4 sm:bottom-6 sm:right-6 w-14 h-14 rounded-full bg-champagne text-black shadow-[0_20px_50px_-10px_rgba(0,0,0,0.8)] flex items-center justify-center animate-fade-up hover:scale-105 transition-transform"
+          className="fixed z-[80] bottom-4 right-4 sm:bottom-6 sm:right-6 w-14 h-14 rounded-full bg-[#000000] border border-white/20 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.35)] flex items-center justify-center animate-fade-up hover:scale-105 transition-transform"
         >
-          <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-            <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" strokeLinejoin="round" />
-          </svg>
+          {/* the "G" of the wordmark: first 60px of the 648x80 logo image */}
+          <span className="relative block h-[30px] w-[22px] overflow-hidden" aria-hidden="true">
+            <img src="/images/group/g-development.png" alt="" className="absolute left-0 top-0 h-[30px] w-[243px] max-w-none" />
+          </span>
         </button>
       );
     }
     return (
       <div className="fixed z-[80] bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-[340px] animate-fade-up">
-        <div className="lead-nudge relative bg-obsidian border border-glass-strong shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
+        <div className="relative bg-obsidian border border-glass-strong shadow-[0_30px_80px_-20px_rgba(0,0,0,0.22)]">
           <button
             type="button"
             onClick={openModal}
@@ -132,7 +134,7 @@ export default function LeadPopup({ ready }) {
           >
             <span className="block text-[10px] font-semibold tracking-[0.26em] uppercase text-muted mb-2">Private Consultation</span>
             <span className="block text-[17px] font-extralight uppercase tracking-[0.04em] leading-[1.25]">
-              Find your <span className="text-champagne/60">next address</span>
+              Find your <span className="text-[#c9a46a]">next address</span>
             </span>
             <span className="mt-3 inline-block text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne border-b border-champagne/40 pb-1 group-hover:border-champagne transition-colors">
               Request a call back &rarr;
@@ -142,7 +144,7 @@ export default function LeadPopup({ ready }) {
             type="button"
             onClick={() => setMinimized(true)}
             aria-label="Dismiss"
-            className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center text-white/50 hover:text-white transition-colors"
+            className="absolute top-1.5 right-1.5 w-12 h-12 text-[30px] leading-none flex items-center justify-center text-white/50 hover:text-white transition-colors"
           >
             &times;
           </button>
@@ -167,14 +169,13 @@ export default function LeadPopup({ ready }) {
         }`}
       >
         {/* image side */}
-        <div className="relative hidden md:block min-h-[560px] overflow-hidden">
+        <div className="theme-dark relative hidden md:block min-h-[560px] overflow-hidden">
           <div className="absolute inset-0 bg-cover bg-center animate-kenburns" style={{ backgroundImage: "url('/images/seashell-villa-night.webp')" }} />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.3)_0%,rgba(0,0,0,0.1)_40%,rgba(0,0,0,0.85)_100%)]" />
-          <div className="absolute inset-4 border border-champagne/20 pointer-events-none" />
           <div className="absolute left-10 right-10 bottom-10">
             <div className="text-[11px] font-semibold tracking-[0.3em] uppercase text-champagne/80 mb-4">G Developments</div>
             <div className="text-[26px] font-extralight uppercase leading-[1.2] tracking-[0.04em]">
-              Living spaces crafted as <span className="text-champagne/60">timeless works of art.</span>
+              The byword for <span className="text-champagne/60">integrated excellence.</span>
             </div>
           </div>
         </div>
@@ -185,7 +186,7 @@ export default function LeadPopup({ ready }) {
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 rounded-full border border-glass-strong flex items-center justify-center text-white/70 hover:text-black hover:bg-champagne hover:border-champagne transition-colors"
+            className="absolute top-4 right-4 md:top-6 md:right-6 w-12 h-12 text-[28px] leading-none rounded-full border border-glass-strong flex items-center justify-center text-white/70 hover:text-black hover:bg-champagne hover:border-champagne transition-colors"
           >
             &times;
           </button>
@@ -214,7 +215,7 @@ export default function LeadPopup({ ready }) {
                 <span className="text-[11px] font-semibold tracking-[0.28em] uppercase text-muted">Private Consultation</span>
               </div>
               <h2 id="lead-title" className="text-[26px] md:text-[34px] font-extralight uppercase tracking-[0.04em] leading-[1.15] pr-10">
-                Find your <span className="text-champagne/60">next address</span>
+                Find your <span className="text-[#c9a46a]">next address</span>
               </h2>
               <p className="mt-4 text-sm text-muted font-light leading-[1.7] max-w-[400px]">
                 Leave your details and our property advisors will get in touch with availability, prices and payment plans.
@@ -241,7 +242,7 @@ export default function LeadPopup({ ready }) {
                   type="submit"
                   className="group relative mt-2 inline-flex items-center justify-center gap-4 px-10 py-4 border border-champagne/70 overflow-hidden text-[11px] font-semibold tracking-[0.26em] uppercase text-champagne"
                 >
-                  <span className="absolute inset-0 bg-champagne origin-left scale-x-0 transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-x-100" />
+                  <span className="absolute inset-0 bg-champagne opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100" />
                   <span className="relative transition-colors duration-500 group-hover:text-black">Request a Call Back</span>
                   <span className="relative transition-all duration-500 group-hover:text-black group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
                 </button>

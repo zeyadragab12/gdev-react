@@ -39,7 +39,7 @@ export default function SocialLinks() {
           aria-label={`G Developments on ${s.label}`}
           className="group relative w-12 h-12 rounded-full border border-glass-strong flex items-center justify-center overflow-hidden transition-colors duration-500 hover:border-champagne"
         >
-          <span className="absolute inset-0 bg-champagne scale-0 rounded-full transition-transform duration-500 group-hover:scale-100" />
+          <span className="absolute inset-0 bg-champagne opacity-0 rounded-full transition-opacity duration-500 group-hover:opacity-100" />
           <svg viewBox="0 0 24 24" className="relative w-[18px] h-[18px] text-white/80 transition-colors duration-500 group-hover:text-black">
             {s.icon}
           </svg>

@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import Nav from '../components/Nav.jsx';
 import Footer from '../components/Footer.jsx';
 import ContactCta from '../components/ContactCta.jsx';
+import HomeFinder from '../components/HomeFinder.jsx';
 import useReveal from '../hooks/useReveal.js';
-import { DESTINATIONS, PROJECTS, projectPath } from '../data/projects.js';
+import { DESTINATIONS, PROJECTS, formatBua, formatEgp, projectPath } from '../data/projects.js';
 import { PROJECT_GEO } from '../data/projectGeo.js';
 
 // Mapbox is heavy: load it only when the map section is rendered
 const ProjectMap = lazy(() => import('../components/map/ProjectMap.jsx'));
-import { FOUNDED_YEAR, YEARS_ACTIVE } from '../data/company.js';
 
 // Pins the section while vertical scroll drives the card track sideways.
 function useScrollTrack() {
@@ -52,7 +52,41 @@ function useScrollTrack() {
   return { sectionRef, trackRef, height, progress };
 }
 
-function DestinationPanel({ id, focus, onLocate }) {
+function DestinationPanel({ id, focus, onLocate, onSelectDestination }) {
+  // id null = the whole country: list the locations, not the projects
+  if (!id) {
+    return (
+      <div className="lg:sticky lg:top-28">
+        <div className="text-[11px] font-semibold tracking-[0.32em] uppercase text-muted mb-3">Nationwide</div>
+        <div className="text-[32px] md:text-[40px] font-extralight uppercase tracking-[0.06em] text-champagne leading-none mb-2">All of Egypt</div>
+        <div className="text-xs tracking-[0.14em] uppercase text-muted mb-8">
+          {DESTINATIONS.length} Locations
+        </div>
+        <div className="flex flex-col gap-4">
+          {DESTINATIONS.map((d) => {
+            const count = PROJECTS.filter((p) => p.destination === d.id).length;
+            return (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => onSelectDestination(d.id)}
+                className="group flex items-center gap-5 p-5 text-left border border-glass hover:border-glass-strong bg-white/[0.02] transition-colors"
+              >
+                <div className="flex-1 min-w-0">
+                  <div className="text-base md:text-lg font-light uppercase tracking-[0.06em] text-champagne truncate">{d.name}</div>
+                  <div className="text-[11px] tracking-[0.2em] uppercase text-muted mt-1.5">{d.region}</div>
+                  <div className="text-[11px] tracking-[0.12em] text-white/60 mt-1.5">
+                    {count} {count === 1 ? 'Project' : 'Projects'}
+                  </div>
+                </div>
+                <span className="text-champagne/60 group-hover:text-champagne group-hover:translate-x-1 transition-all">&rarr;</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
   const dest = DESTINATIONS.find((d) => d.id === id);
   const projects = PROJECTS.filter((p) => p.destination === id);
   return (
@@ -77,6 +111,11 @@ function DestinationPanel({ id, focus, onLocate }) {
                 <div className="flex-1 min-w-0">
                   <div className="text-base md:text-lg font-light uppercase tracking-[0.06em] text-champagne truncate">{p.name}</div>
                   <div className="text-[11px] tracking-[0.2em] uppercase text-muted mt-1.5">{p.category}</div>
+                  {p.startingPrice && (
+                    <div className="text-[11px] tracking-[0.12em] text-white/60 mt-1.5 truncate">
+                      From <span className="text-champagne">{formatEgp(p.startingPrice)}</span> &middot; {formatBua(p.bua)}
+                    </div>
+                  )}
                 </div>
                 <span className="text-champagne/60 group-hover:text-champagne group-hover:translate-x-1 transition-all">&rarr;</span>
               </Link>
@@ -101,7 +140,7 @@ function DestinationPanel({ id, focus, onLocate }) {
 }
 
 const ABOUT_STATS = [
-  { value: String(FOUNDED_YEAR), label: 'Established' },
+  { value: 'Egypt', label: 'Location' },
   { value: String(PROJECTS.length).padStart(2, '0'), label: 'Communities' },
   { value: String(DESTINATIONS.length).padStart(2, '0'), label: 'Destinations' },
 ];
@@ -109,8 +148,7 @@ const ABOUT_STATS = [
 function AboutSection() {
   const ref = useReveal();
   return (
-    <section id="about" ref={ref} className="relative px-5 md:px-16 py-20 md:py-[160px] overflow-hidden">
-      <div className="absolute -left-40 top-1/3 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(245,244,240,0.06)_0%,rgba(245,244,240,0)_70%)] pointer-events-none" />
+    <section id="about" ref={ref} className="relative px-5 md:px-16 pt-14 pb-20 md:pt-[80px] md:pb-[160px] overflow-hidden">
 
       <div className="relative grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-16 lg:gap-24 items-center">
         {/* copy */}
@@ -127,8 +165,8 @@ function AboutSection() {
           </h2>
 
           <p className="reveal [transition-delay:240ms] mt-8 md:mt-12 text-[15px] md:text-[18px] leading-[1.8] text-muted font-light max-w-[520px]">
-            With a focus on creating exceptional living spaces that cater to modern lifestyles, the company has established a strong
-            footprint in the Egyptian real estate market.
+            G Developments brings together residential communities,
+            coastal destinations, hospitality, education and leisure across Egypt.
           </p>
 
           <div className="reveal [transition-delay:360ms] mt-12 md:mt-16 grid grid-cols-3 max-w-[520px] border-t border-glass">
@@ -158,7 +196,7 @@ function AboutSection() {
           </div>
           <div className="absolute right-[-12px] top-[-12px] w-[78%] h-[82%] border border-champagne/20 pointer-events-none" />
 
-          <div className="reveal-img [transition-delay:250ms] absolute left-0 bottom-0 w-[52%] h-[48%] overflow-hidden border-[6px] border-black shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9)]">
+          <div className="reveal-img [transition-delay:250ms] absolute left-0 bottom-0 w-[52%] h-[48%] overflow-hidden border-[6px] border-black shadow-[0_40px_80px_-20px_rgba(0,0,0,0.22)]">
             <div
               className="w-full h-full bg-cover bg-center transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105"
               style={{ backgroundImage: "url('/images/seashell-villa-night.webp')" }}
@@ -166,7 +204,7 @@ function AboutSection() {
           </div>
 
           <div className="absolute left-[4%] top-[8%] origin-left rotate-90 translate-x-3 text-[10px] tracking-[0.5em] uppercase text-champagne/50 whitespace-nowrap">
-            Est. {FOUNDED_YEAR} &middot; Egypt
+            G Developments &middot; Egypt
           </div>
         </div>
       </div>
@@ -177,22 +215,22 @@ function AboutSection() {
 const APPROACH = [
   {
     title: 'Location',
-    body: 'Our approach begins with strategic site selection, focusing on accessibility, growth potential, and vibrant neighborhood dynamics to ensure a thriving community environment.',
+    body: 'Our portfolio spans Cairo, the North Coast, Ras El Hekma and Ain Sokhna, with communities shaped around their urban, Mediterranean and Red Sea settings.',
     image: '/images/hero-terrace.webp',
   },
   {
     title: 'Design',
-    body: 'We prioritize innovative, functional design that maximizes space and aesthetic appeal, incorporating user-centric details that enhance living experiences.',
+    body: 'Homes, landscapes and shared facilities are planned together, from the neighbourhoods of NewKairo to the beachfront setting of Seashell.',
     image: '/images/interior.jpg',
   },
   {
     title: 'Construction',
-    body: 'Our construction approach emphasizes quality, efficiency, and sustainability, delivering durable spaces that meet both modern standards and client expectations.',
+    body: 'The portfolio includes completed residential communities and projects under development, with homes, hotels and facilities delivered across successive stages.',
     image: '/images/seashell-villa-day.webp',
   },
   {
     title: 'End-to-End Service',
-    body: 'From concept to completion, we offer comprehensive support, ensuring seamless integration of every project phase for a hassle-free experience.',
+    body: 'Community life extends beyond the home. Education, healthcare, sports clubs, hospitality and retail form part of the wider development portfolio.',
     image: '/images/seashell-playa.webp',
   },
 ];
@@ -209,7 +247,7 @@ function ApproachSection() {
   };
 
   return (
-    <section id="approach" ref={ref} className="px-5 md:px-16 py-20 md:py-[160px] bg-obsidian">
+    <section id="approach" ref={ref} className="px-5 md:px-16 py-20 md:py-[160px] border-t border-glass">
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-24 items-start">
         {/* heading + image that follows the open step */}
         <div className="lg:sticky lg:top-28">
@@ -231,7 +269,6 @@ function ApproachSection() {
                 style={{ backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.7) 100%), url('${step.image}')` }}
               />
             ))}
-            <div className="absolute inset-3 md:inset-4 border border-champagne/20 pointer-events-none" />
             <div className="absolute left-6 bottom-6 md:left-8 md:bottom-7 flex items-baseline gap-4">
               <span className="text-[40px] md:text-[56px] font-extralight text-champagne leading-none tabular-nums">
                 {String(shown + 1).padStart(2, '0')}
@@ -316,7 +353,7 @@ function ProjectCard({ project, index }) {
   return (
     <Link
       to={projectPath(project.key)}
-      className="group relative flex-none block w-[78vw] max-w-[340px] md:w-[420px] md:max-w-none h-[62vh] max-h-[620px] min-h-[440px] rounded-[2px] overflow-hidden bg-obsidian shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]"
+      className="theme-dark group relative flex-none block w-[78vw] max-w-[340px] md:w-[420px] md:max-w-none h-[62vh] max-h-[620px] min-h-[440px] rounded-[2px] overflow-hidden bg-obsidian shadow-[0_40px_80px_-30px_rgba(0,0,0,0.22)]"
     >
       <div
         className="absolute inset-0 bg-cover bg-center scale-105 transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.12]"
@@ -325,7 +362,6 @@ function ProjectCard({ project, index }) {
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0)_28%,rgba(0,0,0,0.25)_55%,rgba(0,0,0,0.92)_100%)]" />
 
       {/* inset hairline frame */}
-      <div className="absolute inset-3 md:inset-4 border border-champagne/20 transition-colors duration-700 group-hover:border-champagne/45 pointer-events-none" />
 
       <div className="relative h-full flex flex-col justify-between p-7 md:p-10">
         <div className="flex items-start justify-between">
@@ -341,6 +377,11 @@ function ProjectCard({ project, index }) {
           <h3 className="font-extralight uppercase text-[30px] md:text-[38px] leading-[1.08] tracking-[0.06em] text-champagne">
             {project.name}
           </h3>
+          {project.startingPrice && (
+            <p className="mt-3 text-[11px] tracking-[0.16em] uppercase text-white/60">
+              From <span className="text-champagne">{formatEgp(project.startingPrice)}</span> &middot; {formatBua(project.bua)}
+            </p>
+          )}
           <div className="mt-4 flex items-center justify-between">
             <span className="text-[11px] tracking-[0.24em] uppercase text-muted">{project.category}</span>
             <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne opacity-0 translate-x-[-8px] transition-all duration-500 group-hover:opacity-100 group-hover:translate-x-0">
@@ -390,27 +431,27 @@ export default function Home() {
 
       {/* HERO */}
       <section
-        className="relative min-h-[92vh] flex flex-col justify-between overflow-hidden hero-lines bg-cover bg-[position:center_65%]"
+        className="theme-dark relative min-h-[92vh] flex flex-col justify-between overflow-hidden hero-lines bg-cover bg-[position:center_65%]"
         style={{
           backgroundImage:
-            "linear-gradient(180deg, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.6) 60%, #000000 100%), url('/images/hero-terrace.webp')",
+            "linear-gradient(180deg, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.72) 100%), url('/images/hero-terrace.webp')",
         }}
       >
         <div className="absolute w-[640px] h-[640px] -right-40 -top-32 rounded-full bg-[radial-gradient(circle,rgba(245,244,240,0.10)_0%,rgba(245,244,240,0)_68%)] animate-drift pointer-events-none" />
 
         <div className="relative px-5 pt-36 md:px-16 md:pt-[220px] max-w-[1020px]">
           <div className="text-[10px] md:text-xs font-semibold tracking-[0.24em] md:tracking-[0.32em] uppercase text-muted mb-5 md:mb-7">
-            Architectural Mastery &middot; Since {FOUNDED_YEAR}
+            Integrated Communities &middot; Egypt
           </div>
           <h1 className="font-extralight text-[42px] md:text-[88px] leading-[1.06] tracking-tight">
-            Living spaces crafted as timeless works of art.
+            The byword for integrated excellence.
           </h1>
           <p className="mt-6 md:mt-11 text-[15px] md:text-[17px] leading-[1.7] text-muted max-w-[560px] font-light">
-            G Developments shapes coastal resorts and urban landmarks across Egypt, built on {YEARS_ACTIVE} years of architectural discipline.
+            G Developments brings homes, hospitality, education and leisure together in residential and coastal communities across Egypt.
           </p>
         </div>
 
-        <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-8 px-5 pt-12 pb-10 md:px-16 md:pt-[72px] md:pb-14">
+        <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-8 px-5 pt-12 pb-24 md:px-16 md:pt-[72px] md:pb-[110px]">
           <Link
             to="/about-us/vision-mission"
             className="inline-flex items-center gap-3 text-xs font-semibold tracking-[0.14em] uppercase border-b border-glass-strong pb-2.5 w-fit hover:text-champagne transition-colors"
@@ -423,12 +464,14 @@ export default function Home() {
               <div className="text-[10px] md:text-[11px] tracking-[0.14em] uppercase text-muted mt-1">Destinations</div>
             </div>
             <div>
-              <div className="text-[22px] md:text-[28px] font-light text-champagne">{YEARS_ACTIVE}</div>
-              <div className="text-[10px] md:text-[11px] tracking-[0.14em] uppercase text-muted mt-1">Years of Excellence</div>
+              <div className="text-[22px] md:text-[28px] font-light text-champagne">{String(PROJECTS.length).padStart(2, '0')}</div>
+              <div className="text-[10px] md:text-[11px] tracking-[0.14em] uppercase text-muted mt-1">Communities</div>
             </div>
           </div>
         </div>
       </section>
+
+      <HomeFinder />
 
       <AboutSection />
 
@@ -479,7 +522,7 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-8 lg:gap-12 items-start">
-          <div className="relative h-[460px] md:h-[640px] overflow-hidden rounded-[2px] border border-glass bg-[#050505]">
+          <div className="theme-dark relative h-[460px] md:h-[640px] overflow-hidden rounded-[2px] border border-glass bg-[#050505]">
             <Suspense fallback={<div className="grid h-full place-items-center text-[11px] uppercase tracking-[0.3em] text-muted">Loading map</div>}>
               <ProjectMap zoomed={zoomed} focus={focus} onSelectDestination={selectPin} onSelectProject={selectProject} />
             </Suspense>
@@ -503,7 +546,7 @@ export default function Home() {
               </div>
             )}
           </div>
-          <DestinationPanel id={pin} focus={focus} onLocate={selectProject} />
+          <DestinationPanel id={zoomed} focus={focus} onLocate={selectProject} onSelectDestination={selectPin} />
         </div>
       </section>
 

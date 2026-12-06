@@ -94,6 +94,39 @@ function devProjectSave() {
   };
 }
 
+// DEV ONLY: lets /dev/zones write src/data/destinationZones.js directly.
+function devZoneSave() {
+  return {
+    name: 'dev-zone-save',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__dev/save-zones', (req, res) => {
+        const send = (code, body) => {
+          res.statusCode = code;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify(body));
+        };
+        if (req.method !== 'POST') return send(405, { error: 'POST only' });
+        const chunks = [];
+        req.on('data', (c) => chunks.push(c));
+        req.on('end', () => {
+          try {
+            const zones = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+            if (!zones || typeof zones !== 'object' || Array.isArray(zones)) return send(400, { error: 'body must be an object' });
+            const file = resolve(server.config.root, 'src/data/destinationZones.js');
+            const src = readFileSync(file, 'utf8');
+            const head = src.slice(0, src.indexOf('export const DESTINATION_ZONES'));
+            writeFileSync(file, `${head}export const DESTINATION_ZONES = ${JSON.stringify(zones, null, 2)};\n`);
+            send(200, { ok: true });
+          } catch (e) {
+            send(400, { error: String(e.message ?? e) });
+          }
+        });
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), devImageUpload(), devProjectSave()],
+  plugins: [react(), devImageUpload(), devProjectSave(), devZoneSave()],
 });

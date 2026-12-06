@@ -33,9 +33,9 @@ function Field({ id, label, as = 'input', ...props }) {
 
 function ContactHero() {
   return (
-    <section className="relative min-h-[78vh] md:min-h-[88vh] flex items-end overflow-hidden">
+    <section className="theme-dark relative min-h-[78vh] md:min-h-[88vh] flex items-end overflow-hidden">
       <div className="absolute inset-0 bg-cover bg-center animate-kenburns" style={{ backgroundImage: "url('/images/hero-terrace.webp')" }} />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.6)_0%,rgba(0,0,0,0.25)_40%,rgba(0,0,0,0.7)_75%,#000_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.6)_0%,rgba(0,0,0,0.25)_40%,rgba(0,0,0,0.7)_75%,rgba(0,0,0,0.8)_100%)]" />
 
       <div className="relative w-full px-5 md:px-16 pb-14 md:pb-20 pt-36">
         <div className="hero-rise flex items-center gap-4 mb-6 md:mb-8">
@@ -139,7 +139,7 @@ function EnquiryForm() {
           type="submit"
           className="group relative inline-flex items-center justify-center gap-4 px-12 py-5 border border-champagne/70 overflow-hidden text-[11px] md:text-xs font-semibold tracking-[0.28em] uppercase text-champagne"
         >
-          <span className="absolute inset-0 bg-champagne origin-left scale-x-0 transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-x-100" />
+          <span className="absolute inset-0 bg-champagne opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100" />
           <span className="relative transition-colors duration-500 group-hover:text-black">Send Enquiry</span>
           <span className="relative transition-all duration-500 group-hover:text-black group-hover:translate-x-1" aria-hidden="true">
             &rarr;
@@ -160,10 +160,9 @@ function ContactDetails() {
   ];
   return (
     <aside className="lg:sticky lg:top-28 flex flex-col">
-      <div className="relative h-[240px] md:h-[300px] overflow-hidden mb-10">
+      <div className="theme-dark relative h-[240px] md:h-[300px] overflow-hidden mb-10">
         <div className="absolute inset-0 bg-cover bg-center transition-transform duration-[1600ms] hover:scale-105" style={{ backgroundImage: "url('/images/interior.jpg')" }} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-black/0" />
-        <div className="absolute inset-3 border border-champagne/20 pointer-events-none" />
         <div className="absolute left-7 bottom-6">
           <div className="text-[10px] tracking-[0.28em] uppercase text-white/60 mb-2">Hotline</div>
           <a href="tel:16738" className="text-[48px] md:text-[60px] font-extralight text-champagne leading-none hover:opacity-80 transition-opacity">
@@ -197,7 +196,7 @@ function ContactDetails() {
 function Destinations() {
   const ref = useReveal();
   return (
-    <section ref={ref} className="px-5 md:px-16 py-20 md:py-[140px] border-t border-glass bg-obsidian">
+    <section ref={ref} className="px-5 md:px-16 py-20 md:py-[140px] border-t border-glass border-t border-glass">
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
         <div>
           <div className="reveal flex items-center gap-4 mb-6">
@@ -220,7 +219,7 @@ function Destinations() {
             <Link
               key={d.id}
               to="/community"
-              className="reveal group relative h-[300px] md:h-[380px] overflow-hidden"
+              className="theme-dark reveal group relative h-[300px] md:h-[380px] overflow-hidden"
               style={{ transitionDelay: `${200 + i * 100}ms` }}
             >
               <div
@@ -228,7 +227,6 @@ function Destinations() {
                 style={{ backgroundImage: `url('${projects[0].image}')` }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
-              <div className="absolute inset-3 border border-champagne/15 group-hover:border-champagne/45 transition-colors duration-500" />
               <div className="relative h-full flex flex-col justify-between p-7">
                 <span className="text-[11px] tracking-[0.2em] text-champagne/70 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                 <div>
