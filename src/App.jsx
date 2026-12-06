@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import Home from './pages/Home.jsx';
 import Communities from './pages/Communities.jsx';
@@ -9,6 +9,8 @@ import AboutUs from './pages/AboutUs.jsx';
 import AboutSection from './pages/AboutSection.jsx';
 import GGroup from './pages/GGroup.jsx';
 import LatestLaunches from './pages/LatestLaunches.jsx';
+import MapPage from './pages/MapPage.jsx';
+import News from './pages/News.jsx';
 import Units from './pages/Units.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Intro from './components/Intro.jsx';
@@ -25,6 +27,9 @@ const MasterPlanStyles = import.meta.env.DEV ? lazy(() => import('./pages/dev/Ma
 
 const HomeMapStyles = import.meta.env.DEV ? lazy(() => import('./pages/dev/HomeMapStyles.jsx')) : null;
 
+const ZoneEditor = import.meta.env.DEV ? lazy(() => import('./pages/dev/ZoneEditor.jsx')) : null;
+const DevHub = import.meta.env.DEV ? lazy(() => import('./pages/dev/DevHub.jsx')) : null;
+
 // keeps old /communities/:slug links (and their #hash) working
 function LegacyCommunityRedirect() {
   const { slug } = useParams();
@@ -35,13 +40,19 @@ function LegacyCommunityRedirect() {
 export default function App() {
   const [introDone, setIntroDone] = useState(false);
   const { pathname } = useLocation();
-  const devTool = import.meta.env.DEV && pathname.startsWith('/dev/');
+  const devTool = import.meta.env.DEV && (pathname === '/dev' || pathname.startsWith('/dev/'));
+
+  // the dev tools were built for a dark canvas; keep them on the dark tokens
+  useEffect(() => {
+    document.documentElement.classList.toggle('theme-dark', devTool);
+  }, [devTool]);
 
   return (
     <>
       {!devTool && <Intro onDone={() => setIntroDone(true)} />}
-      {!devTool && <LeadPopup ready={introDone} />}
+      {!devTool && pathname !== '/map' && <LeadPopup ready={introDone} />}
       <ScrollManager />
+      <div key={pathname} className="animate-fade-in">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about-us" element={<AboutUs />} />
@@ -54,11 +65,16 @@ export default function App() {
         <Route path="/community/:slug" element={<ProjectDetail />} />
         <Route path="/community/:slug/units" element={<Units />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/map" element={<MapPage />} />
+        <Route path="/news" element={<News />} />
+        <Route path="/news/:slug" element={<News />} />
         {/* old URLs kept working for existing links */}
         <Route path="/vision" element={<Navigate to="/about-us/vision-mission" replace />} />
         <Route path="/philosophy" element={<Navigate to="/about-us/vision-mission" replace />} />
         <Route path="/communities" element={<Navigate to="/community" replace />} />
         <Route path="/communities/:slug" element={<LegacyCommunityRedirect />} />
+        {DevHub && (<Route path="/dev" element={<Suspense fallback={null}><DevHub /></Suspense>} />)}
+        {ZoneEditor && (<Route path="/dev/zones" element={<Suspense fallback={null}><ZoneEditor /></Suspense>} />)}
         {Calibrate && (<Route path="/dev/calibrate" element={<Suspense fallback={null}><Calibrate /></Suspense>} />)}
         {MasterPlanEditor && (<Route path="/dev/masterplan-editor" element={<Suspense fallback={null}><MasterPlanEditor /></Suspense>} />)}
         {ProjectEditor && (<Route path="/dev/projects" element={<Suspense fallback={null}><ProjectEditor /></Suspense>} />)}
@@ -66,6 +82,7 @@ export default function App() {
         {HomeMapStyles && (<Route path="/dev/home-map-styles" element={<Suspense fallback={null}><HomeMapStyles /></Suspense>} />)}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </div>
     </>
   );
 }

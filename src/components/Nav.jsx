@@ -8,7 +8,7 @@ const LINKS = [
   { to: aboutPath(), label: 'About Us', pages: ['About', 'Vision'], children: ABOUT_PAGES.map((p) => ({ to: aboutPath(p.slug), label: p.label })) },
   { to: COMMUNITY_PATH, label: 'Communities', pages: ['Communities'], mega: true },
   { to: G_GROUP_PATH, label: 'G Group', pages: ['GGroup'] },
-  { to: '/#map', label: 'Destinations', pages: [] },
+  { to: '/news', label: 'News', pages: ['News'] },
   { to: '/#approach', label: 'Our Approach', pages: [] },
   { to: '/contact', label: 'Contact Us', pages: ['Contact'] },
 ];
@@ -21,13 +21,13 @@ function ProjectsMenu({ open, onEnter, onClose }) {
   return (
     <div
       onMouseEnter={onEnter}
-      className={`hidden xl:block absolute left-0 right-0 top-full border-b border-glass bg-[#070707]/95 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`hidden xl:block absolute left-0 right-0 top-full border-b border-glass bg-black/95 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         open ? 'opacity-100 translate-y-0 visible' : 'opacity-0 -translate-y-3 invisible pointer-events-none'
       }`}
     >
       <div className="px-16 py-12 grid grid-cols-[1fr_2.2fr] gap-14">
         {/* preview of the hovered project */}
-        <Link to={projectPath(preview.key)} onClick={onClose} className="group relative h-[300px] overflow-hidden">
+        <Link to={projectPath(preview.key)} onClick={onClose} className="theme-dark group relative h-[300px] overflow-hidden">
           {PROJECTS.map((p) => (
             <div
               key={p.key}
@@ -36,7 +36,6 @@ function ProjectsMenu({ open, onEnter, onClose }) {
             />
           ))}
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 to-black/0" />
-          <div className="absolute inset-3 border border-champagne/20 group-hover:border-champagne/50 transition-colors duration-500" />
           <div className="absolute left-7 right-7 bottom-6">
             <div className="text-[10px] tracking-[0.26em] uppercase text-champagne/70 mb-2">
               {preview.location} &middot; {preview.category}
@@ -111,7 +110,7 @@ export default function Nav({ active }) {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-[18px] xl:px-16 xl:py-[22px] bg-obsidian/55 backdrop-blur-xl border-b border-glass"
+      className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-[18px] xl:px-16 xl:py-[22px] bg-black/85 backdrop-blur-md border-b border-glass"
       onMouseLeave={scheduleClose}
     >
       <Link to="/" className="text-[13px] md:text-[15px] font-bold tracking-[0.22em] uppercase">
@@ -149,7 +148,7 @@ export default function Nav({ active }) {
                 {l.label}
               </Link>
               <ul className="absolute left-0 top-full pt-6 min-w-[260px] invisible opacity-0 -translate-y-2 transition-all duration-300 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0">
-                <div className="bg-[#070707]/95 backdrop-blur-xl border border-glass py-3">
+                <div className="bg-black/95 backdrop-blur-xl border border-glass py-3">
                   {l.children.map((c) => (
                     <li key={c.to}>
                       <Link to={c.to} className="block px-6 py-2.5 text-[12px] font-light uppercase tracking-[0.1em] text-white/75 hover:text-champagne focus:text-champagne outline-none transition-colors">
@@ -196,7 +195,7 @@ export default function Nav({ active }) {
       </button>
 
       {mobileOpen && (
-        <div className="xl:hidden absolute top-full left-0 right-0 max-h-[calc(100vh-72px)] overflow-y-auto flex flex-col bg-[#050505] border-b border-glass px-5 pt-4 pb-9 animate-fade-in">
+        <div className="xl:hidden absolute top-full left-0 right-0 max-h-[calc(100vh-72px)] overflow-y-auto flex flex-col bg-black border-b border-glass px-5 pt-4 pb-9 animate-fade-in">
           {LINKS.map((l) =>
             l.mega ? (
               <div key={l.label} className="border-b border-glass">

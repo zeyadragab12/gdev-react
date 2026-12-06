@@ -891,25 +891,25 @@
   "name": "Seashell",
   "location": "North Coast",
   "category": "Chalets & Villas",
-  "tagline": "The original coastal retreat by G Developments.",
+  "tagline": "A kilometre of Mediterranean beachfront, with homes and hospitality.",
   "overview": [
-    "A coastal resort community set along the North Coast, where chalets and villas sit within landscaped terrain framed by the Mediterranean.",
-    "Seashell was conceived as a full seasonal retreat rather than a single building type — beachfront promenades, shaded courtyards and a central clubhouse anchor a layout designed to slow visitors down the moment they arrive."
+    "Seashell brings residential neighbourhoods, commercial spaces and a five-star hotel together along a one-kilometre beach on the North Coast.",
+    "Its master plan covers 1,086,137 m², with 1,000 units and 511,399 m² of landscape and greenery. The hotel is operated by G Hotels and has 182 keys."
   ],
   "lifestyle": [
     {
-      "title": "Beachfront promenades",
-      "body": "A continuous promenade links every neighbourhood to the sea and the beach club.",
+      "title": "A kilometre of beach",
+      "body": "The Mediterranean shoreline defines Seashell’s North Coast setting.",
       "image": "/images/seashell-villa-day.webp"
     },
     {
-      "title": "Shaded courtyards",
-      "body": "Courtyards and pergolas create cool, sheltered gathering places through the summer.",
+      "title": "Landscape and greenery",
+      "body": "The master plan includes 511,399 m² of landscape and greenery alongside its residential neighbourhoods.",
       "image": "/images/hero-terrace.webp"
     },
     {
-      "title": "Seaside evenings",
-      "body": "The clubhouse and terraces come alive at dusk with dining and gentle lighting.",
+      "title": "G Hotels at Seashell",
+      "body": "The five-star hotel offers 182 keys across rooms, suites, lofts, apartments, penthouses and beach cabins.",
       "image": "/images/seashell-villa-night.webp"
     }
   ],

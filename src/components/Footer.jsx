@@ -1,14 +1,13 @@
 import { Link } from 'react-router-dom';
 import { PROJECTS, projectPath } from '../data/projects.js';
 import SocialLinks from './SocialLinks.jsx';
-import { FOUNDED_YEAR } from '../data/company.js';
 
 const COMPANY = [
   { label: 'About Us', to: '/about-us' },
-  { label: 'Our Story', to: '/about-us/history' },
   { label: 'Vision & Values', to: '/about-us/vision-mission' },
   { label: 'G Group', to: '/g-group' },
   { label: 'Latest Launches', to: '/community/latest-launches' },
+  { label: 'News', to: '/news' },
   { label: 'Our Approach', to: '/#approach' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -31,7 +30,7 @@ function ColumnTitle({ children }) {
 
 export default function Footer() {
   return (
-    <footer className="relative bg-black overflow-hidden">
+    <footer className="theme-dark relative bg-black overflow-hidden">
       {/* gold hairline that fades out at both ends */}
       <div className="h-px bg-gradient-to-r from-transparent via-champagne/40 to-transparent" />
       <div className="absolute left-1/2 -translate-x-1/2 -top-40 w-[900px] h-[400px] rounded-full bg-[radial-gradient(ellipse,rgba(245,244,240,0.06)_0%,rgba(245,244,240,0)_70%)] pointer-events-none" />
@@ -42,7 +41,7 @@ export default function Footer() {
           <div>
             <div className="text-[13px] font-bold tracking-[0.3em] uppercase text-champagne mb-6">G Developments</div>
             <p className="text-[26px] md:text-[40px] font-extralight leading-[1.2] tracking-tight max-w-[560px]">
-              Crafting experiential living spaces <span className="text-champagne/55">since {FOUNDED_YEAR}.</span>
+              The byword for integrated excellence. <span className="text-champagne/55">G Developments.</span>
             </p>
           </div>
           <button
@@ -52,7 +51,7 @@ export default function Footer() {
           >
             Back to top
             <span className="relative w-12 h-12 rounded-full border border-glass-strong flex items-center justify-center overflow-hidden transition-colors duration-500 group-hover:border-champagne">
-              <span className="absolute inset-0 bg-champagne scale-0 rounded-full transition-transform duration-500 group-hover:scale-100" />
+              <span className="absolute inset-0 bg-champagne opacity-0 rounded-full transition-opacity duration-500 group-hover:opacity-100" />
               <span className="relative transition-all duration-500 group-hover:text-black group-hover:-translate-y-0.5" aria-hidden="true">
                 &uarr;
               </span>

@@ -17,7 +17,7 @@ export default function Vision() {
     <div className="min-h-screen bg-black text-white">
       <Nav active="Vision" />
 
-      <section className="px-5 md:px-16 pt-36 md:pt-[220px] pb-14 md:pb-[120px] bg-[radial-gradient(90%_70%_at_15%_10%,rgba(245,244,240,0.08)_0%,rgba(10,10,10,0)_55%)]">
+      <section className="px-5 md:px-16 pt-36 md:pt-[220px] pb-14 md:pb-[120px] bg-[radial-gradient(90%_70%_at_15%_10%,rgba(10,10,10,0.05)_0%,rgba(10,10,10,0)_55%)]">
         <div className="text-xs font-semibold tracking-[0.28em] uppercase text-muted mb-5">Vision, Mission &amp; Values</div>
         <h1 className="text-[32px] md:text-[60px] font-extralight leading-[1.18] max-w-[900px]">
           {PAGE.title}

@@ -1,22 +1,13 @@
 // Single source of truth for the About Us / G Group page tree — Nav, Footer, hubs and routes all read this.
 // Copy comes from G_Developments_Website_Content_Master.docx (draft copy: facts marked unverified there are left out, not guessed).
-import { FOUNDED_YEAR } from './company.js';
 
 export const COMMUNITY_PATH = '/community';
 export const LATEST_LAUNCHES_PATH = '/community/latest-launches';
 export const G_GROUP_PATH = '/g-group';
 export const CONTACT_PATH = '/contact';
+export const MAP_PATH = '/map';
 
 export const ABOUT_PAGES = [
-  {
-    slug: 'history',
-    label: 'Our Story',
-    title: 'Our story is still being written',
-    summary: 'Learn about the milestones that have shaped G Developments.',
-    intro: 'G Developments’ story is shaped by a commitment to real estate, customer relationships and the places people call home. Each stage of our journey reflects lessons learned, new ambitions and a continuing focus on the needs of our customers and communities.',
-    description: 'Explore the story of G Developments, the milestones behind our growth and the ideas that continue to shape our communities.',
-    seoTitle: 'Our Story | G Developments',
-  },
   {
     slug: 'vision-mission',
     label: 'Vision, Mission & Values',
@@ -58,29 +49,9 @@ export const ABOUT_PAGES = [
 export const aboutPath = (slug) => (slug ? `/about-us/${slug}` : '/about-us');
 export const getAboutPage = (slug) => ABOUT_PAGES.find((p) => p.slug === slug);
 
-// Page bodies. Facts here were confirmed by the client (content master + Newgiza profile report).
-export const HISTORY = {
-  milestones: [
-    { year: String(FOUNDED_YEAR), title: 'The beginning', text: 'The company was established as Newgiza Development by Mahmoud El-Gamal and Salah Diab, with a focus on residential and commercial development in Egypt. Its first and defining project was Newgiza, a landscaped community in 6th of October City.' },
-    { year: '2016', title: 'University of Newgiza', text: 'Newgiza expanded beyond housing into education with the opening of the University of Newgiza.' },
-    { year: '2019', title: 'Investing in education', text: 'The company made a major investment to expand the university, reinforcing its belief that a community is more than its homes.' },
-    { year: '2024', title: 'A new name: G Developments', text: 'In August 2024, Newgiza Development was renamed G Developments. The new name reflects a company whose communities now reach well beyond a single address, across Cairo, the North Coast, Ras El Hekma and Ain Sokhna.', note: 'Renamed in August 2024' },
-    { year: 'Today', title: 'Communities across Egypt', text: 'G Developments continues to develop Newgiza alongside NewKairo, City View, Seashell, Playa and Einbay, each planned around landscape, open space and long-term living.' },
-  ],
-  journey: 'From a first community in 6th of October City, G Developments has grown into a developer with communities in Cairo, on the North Coast, at Ras El Hekma and in Ain Sokhna. Our history is best understood through the milestones that have shaped our business.',
-  portfolio: [
-    { title: 'Newgiza', text: 'Our flagship master-planned community in 6th of October City: 1,500 acres, 87% of it planned as open space, gardens and lakes, with an 18-hole golf course and a downtown district.' },
-    { title: 'Education', text: 'The University of Newgiza, opened in 2016, reflects our interest in building the institutions that communities depend on.' },
-    { title: 'Coastal living', text: 'Seashell, Playa and Einbay extend our work to the Mediterranean and Red Sea coasts.' },
-    { title: 'Urban residences', text: 'NewKairo and City View bring community-scale planning to Cairo’s established and growing neighbourhoods.' },
-  ],
-  founders: [{ name: 'Mahmoud El-Gamal', role: 'Co-founder' }, { name: 'Salah Diab', role: 'Co-founder' }],
-  ahead: 'As we move forward, we remain focused on understanding changing customer expectations, developing thoughtfully planned communities and strengthening the capabilities needed to deliver on our commitments.',
-};
-
 export const VISION = {
-  vision: 'To create places and communities that people value today and feel confident choosing for the future.',
-  mission: 'To develop considered real estate destinations by bringing together thoughtful planning, customer understanding, responsible execution and long-term relationships.',
+  vision: 'To set the benchmark for trusted, sustainable, and innovative real estate development — creating future-ready communities where people truly belong and thrive.',
+  mission: 'Delivering exceptional experiences that enrich lives and create lasting value for people and communities alike.',
   values: [
     { title: 'Customer focus', text: 'We listen carefully, communicate clearly and work to understand what matters to the people who choose our developments.' },
     { title: 'Integrity', text: 'We aim to communicate honestly, act responsibly and make decisions in line with our commitments and applicable requirements.' },
@@ -118,26 +89,42 @@ export const SUSTAINABILITY = {
     { title: 'People and opportunity', text: 'Our people and partners contribute to the quality of our work.' },
   ],
   certifications: ['ISO 9001', 'LEED', 'OHSAS 18001'],
-  green: 'At Newgiza, 87% of the land is planned as open space, gardens and lakes, so greenery is part of every neighbourhood rather than an afterthought.',
+  green: 'G Developments considers landscape and shared open space as part of community planning. Greenery, parks and outdoor spaces help shape the everyday experience of our residential and coastal destinations.',
   commitments: 'We believe responsible business requires clear priorities and honest reporting. As our programmes develop, we will share verified initiatives, progress measures and relevant updates through this page.',
 };
 
 export const G_GROUP = {
-  title: 'A group of capabilities, connected by a shared direction',
-  intro: 'The G Group ecosystem brings together businesses and capabilities that support its wider objectives. Explore the companies below to understand their individual roles, expertise and relationship to the group.',
-  overview: 'Each company has its own area of focus, team and responsibilities, and together they support the group’s wider objectives.',
-  ecosystem: 'The group’s structure is designed to make each company’s role clear while supporting coordination where business needs overlap.',
-  // Names confirmed by the client. Summaries are deliberately general (derived from each name only) — replace with
-  // approved descriptions, services and logos per entity. Cards, nav and /g-group/:entity pages all read this.
-  entities: [
-    { slug: 'g-developments', name: 'G Developments', area: 'Real estate development', summary: 'The group’s real estate developer, creating master-planned communities across Egypt.', link: { to: COMMUNITY_PATH, label: 'Explore Our Communities' } },
-    { slug: 'g-communities', name: 'G Communities', area: 'Community living', summary: 'Focused on the everyday life of the communities in the G Group.', link: { href: 'https://gcommunities.eg', label: 'gcommunities.eg' } },
-    { slug: 'g-lifestyle', name: 'G Lifestyle', area: 'Lifestyle', summary: 'Lifestyle experiences and services for residents and visitors.', link: { href: 'https://glifestyle.eg', label: 'glifestyle.eg' } },
-    { slug: 'g-hotels', name: 'G Hotels', area: 'Hospitality', summary: 'The group’s hospitality business.' },
-    { slug: 'g-clubs', name: 'G Clubs', area: 'Clubs and leisure', summary: 'Club and leisure facilities within the group’s communities.' },
-    { slug: 'g-utilities', name: 'G Utilities', area: 'Utilities and infrastructure', summary: 'Utilities and infrastructure services that support the group’s communities.' },
-    { slug: 'g-investments', name: 'G Investments', area: 'Investments', summary: 'The group’s investment arm.' },
-    { slug: 'builddora', name: 'BuildDora', area: 'Building', summary: 'A member company of the G Group.' },
+  title: 'One group. 8 companies in orbit.',
+  intro: 'From investment and infrastructure to the hotels, clubs and communities people live in, every G Group company circles the same idea.',
+  categories: [
+    { key: 'development', label: 'Development & investment' },
+    { key: 'build', label: 'Build & infrastructure' },
+    { key: 'hospitality', label: 'Hospitality & lifestyle' },
   ],
+  // Names confirmed by the client. Cards read this list; external links open in a new tab.
+  entities: [
+    { slug: 'g-developments', name: 'G Developments', area: 'Real estate development', category: 'development', summary: 'Residential and coastal destinations across Cairo and the North Coast.', link: { to: COMMUNITY_PATH, label: 'Explore our communities' } },
+    { slug: 'g-communities', name: 'G Communities', area: 'Community management', category: 'development', summary: 'Runs our communities after handover: facilities, security and resident services.', link: { href: 'https://gcommunities.eg', label: 'gcommunities.eg' } },
+    { slug: 'g-investments', name: 'G Investments', area: 'Investment', category: 'development', summary: 'Land, capital and partnerships behind every new project.' },
+    { slug: 'builddora', name: 'BuildDora', area: 'Construction', category: 'build', summary: 'The group’s construction company, delivering G Developments’ communities from groundwork to handover.' },
+    { slug: 'g-utilities', name: 'G Utilities', area: 'Infrastructure', category: 'build', summary: 'Water, power and infrastructure services for our destinations.' },
+    { slug: 'g-hotels', name: 'G Hotels', area: 'Hospitality', category: 'hospitality', summary: 'Hotels including The G Seashell and The G Einbay.' },
+    { slug: 'g-clubs', name: 'G Clubs', area: 'Clubs', category: 'hospitality', summary: 'Beach, sports and social clubs for residents and members.' },
+    { slug: 'g-lifestyle', name: 'G Lifestyle', area: 'Lifestyle', category: 'hospitality', summary: 'Dining, retail and leisure experiences in our destinations.', link: { href: 'https://glifestyle.eg', label: 'glifestyle.eg' } },
+  ],
+  flowTitle: 'How the group works together',
+  flowSubtitle: 'One destination, 8 companies',
+  flow: [
+    { step: 'Invest', who: 'G Investments', text: 'Secures land and capital.' },
+    { step: 'Build', who: 'BuildDora', text: 'Delivers on site.' },
+    { step: 'Connect', who: 'G Utilities', text: 'Water, power, infrastructure.' },
+    { step: 'Sell', who: 'G Developments', text: 'Launches and sells homes.' },
+    { step: 'Live', who: 'Communities, Hotels, Clubs, Lifestyle', text: 'Run the destination day to day.' },
+  ],
+  partner: {
+    title: 'Working with G Group',
+    subtitle: 'Partners, suppliers, investors',
+    text: 'For partnerships, supplier registration or investor relations, contact the group office directly.',
+    cta: 'Contact group office',
+  },
 };
-

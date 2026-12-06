@@ -4,17 +4,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        black: '#000000',
-        obsidian: '#0A0A0A',
-        champagne: '#F5F4F0',
-        muted: '#A6A4A3',
+        // Theme tokens: the site is light by default; wrap a region in .theme-dark
+        // (see index.css) to flip it back to white-on-black (hero, footer, image overlays).
+        black: 'rgb(var(--c-bg) / <alpha-value>)',
+        obsidian: 'rgb(var(--c-soft) / <alpha-value>)',
+        white: 'rgb(var(--c-fg) / <alpha-value>)',
+        champagne: 'rgb(var(--c-fg) / <alpha-value>)',
+        muted: 'rgb(var(--c-muted) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
       borderColor: {
-        glass: 'rgba(255,255,255,0.1)',
-        'glass-strong': 'rgba(255,255,255,0.18)',
+        glass: 'rgb(var(--c-fg) / 0.12)',
+        'glass-strong': 'rgb(var(--c-fg) / 0.22)',
       },
       keyframes: {
         'pulse-ring': {
@@ -26,11 +29,11 @@ export default {
           to: { transform: 'translate(-40px, -30px)' },
         },
         kenburns: {
-          from: { transform: 'scale(1.15)' },
+          from: { transform: 'scale(1.06)' },
           to: { transform: 'scale(1)' },
         },
         'fade-up': {
-          from: { opacity: '0', transform: 'translateY(16px)' },
+          from: { opacity: '0', transform: 'translateY(10px)' },
           to: { opacity: '1', transform: 'none' },
         },
         'fade-in': {
@@ -41,8 +44,8 @@ export default {
       animation: {
         'pulse-ring': 'pulse-ring 2.4s infinite',
         drift: 'drift 14s ease-in-out infinite alternate',
-        kenburns: 'kenburns 9s cubic-bezier(0.22, 1, 0.36, 1) forwards',
-        'fade-up': 'fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both',
+        kenburns: 'kenburns 14s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'fade-up': 'fade-up 1000ms cubic-bezier(0.22, 1, 0.36, 1) both',
         'fade-in': 'fade-in 400ms ease both',
       },
     },

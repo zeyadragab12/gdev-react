@@ -4,7 +4,7 @@ import useReveal from '../hooks/useReveal.js';
 export default function ContactCta({ title = 'Are you interested in a property or have any other inquiries?', image = '/images/seashell-villa-night.webp' }) {
   const ref = useReveal();
   return (
-    <section id="get-in-touch" ref={ref} className="relative overflow-hidden">
+    <section id="get-in-touch" ref={ref} className="theme-dark relative overflow-hidden">
       <div
         className="absolute inset-0 bg-cover bg-center scale-105"
         style={{
@@ -12,7 +12,6 @@ export default function ContactCta({ title = 'Are you interested in a property o
             `linear-gradient(180deg, #0A0A0A 0%, rgba(0,0,0,0.55) 35%, rgba(0,0,0,0.75) 100%), url('${image}')`,
         }}
       />
-      <div className="absolute inset-4 md:inset-10 border border-champagne/15 pointer-events-none" />
 
       <div className="relative px-5 md:px-16 py-28 md:py-[200px] flex flex-col items-center text-center">
         <div className="reveal flex items-center gap-4 mb-8 md:mb-10">
@@ -29,7 +28,7 @@ export default function ContactCta({ title = 'Are you interested in a property o
           to="/contact"
           className="reveal [transition-delay:260ms] group relative mt-12 md:mt-16 inline-flex items-center gap-4 px-10 md:px-14 py-5 md:py-6 border border-champagne/60 overflow-hidden text-xs md:text-[13px] font-semibold tracking-[0.28em] uppercase text-champagne"
         >
-          <span className="absolute inset-0 bg-champagne origin-left scale-x-0 transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-x-100" />
+          <span className="absolute inset-0 bg-champagne opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100" />
           <span className="relative transition-colors duration-500 group-hover:text-black">Get in touch</span>
           <span className="relative transition-all duration-500 group-hover:text-black group-hover:translate-x-1" aria-hidden="true">
             &rarr;

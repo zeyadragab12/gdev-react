@@ -29,7 +29,7 @@ export default function PageShell({ active, eyebrow, title, intro, crumbs = [], 
     <div className="min-h-screen bg-black text-white">
       <Nav active={active} />
 
-      <section className="px-5 md:px-16 pt-36 md:pt-[200px] pb-14 md:pb-[100px] bg-[radial-gradient(90%_70%_at_15%_10%,rgba(245,244,240,0.08)_0%,rgba(10,10,10,0)_55%)]">
+      <section className="px-5 md:px-16 pt-36 md:pt-[200px] pb-14 md:pb-[100px] bg-[radial-gradient(90%_70%_at_15%_10%,rgba(10,10,10,0.05)_0%,rgba(10,10,10,0)_55%)]">
         {crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-muted mb-8">
             <Link to="/" className="hover:text-champagne transition-colors">Home</Link>

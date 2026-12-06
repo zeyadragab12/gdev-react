@@ -9,15 +9,15 @@ export default function AboutUs() {
     <PageShell
       active="About"
       eyebrow="About Us"
-      title="Building places for life to move forward"
-      intro="At G Developments, we focus on creating places where people can live, connect and plan for what comes next. Our work brings together real estate development, customer needs and a long-term view of community living."
+      title="The byword for integrated excellence."
+      intro="G Developments creates residential communities, coastal destinations and hospitality projects across Egypt. Our portfolio brings homes, education, healthcare, sport and everyday services together."
       crumbs={[{ label: 'About Us' }]}
       seoTitle="About G Developments | Our Group, People and Communities"
-      description="Learn about G Developments, our story, leadership, values and approach to creating communities. Explore our group companies and real estate projects."
+      description="Learn about G Developments, our leadership, values and approach to creating communities. Explore our group companies and real estate projects."
     >
       <Block title="A connected approach to development">
         <Prose>
-          Every development begins with an understanding of the people it will serve. We consider location, planning, design, amenities and the everyday experience of residents when shaping our projects. Across our business, we aim to make the journey from choosing a home to living in a community clear, considered and customer-focused.
+          From NewKairo and City View to Seashell, Playa and Einbay, our projects bring together residential neighbourhoods and the facilities that support daily life. Sports clubs, hotels, shops and shared facilities support life across our destinations.
         </Prose>
       </Block>
 

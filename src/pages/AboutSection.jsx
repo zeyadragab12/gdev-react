@@ -1,32 +1,8 @@
 import { Navigate, useParams } from 'react-router-dom';
 import PageShell, { Block, Prose, CardGrid, Ctas } from '../components/PageShell.jsx';
-import StoryTimeline from '../components/StoryTimeline.jsx';
-import { getAboutPage, HISTORY, LEADERS, GOVERNANCE, TEAM_NOTE, SUSTAINABILITY, COMMUNITY_PATH, CONTACT_PATH } from '../data/siteMap.js';
+import { getAboutPage, LEADERS, GOVERNANCE, TEAM_NOTE, SUSTAINABILITY, COMMUNITY_PATH, CONTACT_PATH } from '../data/siteMap.js';
 
 const CTAS = [{ to: COMMUNITY_PATH, label: 'Explore Our Projects' }, { to: CONTACT_PATH, label: 'Contact Our Team' }];
-
-function History() {
-  return (
-    <>
-      <Block title="The journey">
-        <Prose>{HISTORY.journey}</Prose>
-      </Block>
-      <Block title="Our story, year by year">
-        <StoryTimeline items={HISTORY.milestones} />
-      </Block>
-      <Block title="What we have built">
-        <CardGrid items={HISTORY.portfolio} />
-      </Block>
-      <Block title="Founders">
-        <PeopleList people={HISTORY.founders} />
-      </Block>
-      <Block title="Looking ahead">
-        <div className="mb-10"><Prose>{HISTORY.ahead}</Prose></div>
-        <Ctas items={CTAS} />
-      </Block>
-    </>
-  );
-}
 
 function PeopleList({ people }) {
   return (
@@ -88,7 +64,7 @@ function Sustainability() {
   );
 }
 
-const BODIES = { history: History, board: Board, 'executive-team': Executives, sustainability: Sustainability };
+const BODIES = { board: Board, 'executive-team': Executives, sustainability: Sustainability };
 
 export default function AboutSection() {
   const { section } = useParams();
