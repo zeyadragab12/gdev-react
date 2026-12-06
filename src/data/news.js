@@ -15,6 +15,8 @@ export const NEWS = [
       'To explore the master plan or request current details, visit the NewKairo page or contact our team.',
     ],
     cta: { to: '/community/newkairo', label: 'Explore NewKairo' },
+    // optional: when set, "Read story" opens this external page (new tab) instead of the local article
+    href: 'https://www.newkairo.com/en',
   },
 ];
 

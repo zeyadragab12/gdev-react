@@ -28,6 +28,22 @@ function Cover({ item, className = '' }) {
   );
 }
 
+// Story link: external (new tab) when the story has an `href`, otherwise its local article page.
+function StoryLink({ item, className, children }) {
+  if (item.href) {
+    return (
+      <a href={item.href} target="_blank" rel="noopener noreferrer" className={className}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link to={newsPath(item.slug)} className={className}>
+      {children}
+    </Link>
+  );
+}
+
 function ReadLink({ children }) {
   return (
     <span className="inline-block text-[11px] font-semibold tracking-[0.2em] uppercase border-b border-current/40 pb-1 group-hover:border-current transition-colors">
@@ -39,7 +55,7 @@ function ReadLink({ children }) {
 // Large card: image beside the text, square corners and thin borders like the rest of the site.
 function FeaturedCard({ item }) {
   return (
-    <Link to={newsPath(item.slug)} className="group grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] border border-glass hover:border-glass-strong transition-colors">
+    <StoryLink item={item} className="group grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] border border-glass hover:border-glass-strong transition-colors">
       <Cover item={item} className="aspect-[16/11] lg:aspect-auto lg:min-h-[480px]" />
       <div className="flex flex-col justify-center p-7 md:p-12">
         <Meta item={item} />
@@ -49,13 +65,13 @@ function FeaturedCard({ item }) {
           <ReadLink>Read story</ReadLink>
         </div>
       </div>
-    </Link>
+    </StoryLink>
   );
 }
 
 function NewsCard({ item }) {
   return (
-    <Link to={newsPath(item.slug)} className="group flex h-full flex-col border border-glass hover:border-glass-strong transition-colors">
+    <StoryLink item={item} className="group flex h-full flex-col border border-glass hover:border-glass-strong transition-colors">
       <Cover item={item} className="aspect-[16/10]" />
       <div className="flex flex-1 flex-col p-7">
         <Meta item={item} />
@@ -65,7 +81,7 @@ function NewsCard({ item }) {
           <ReadLink>Read story</ReadLink>
         </div>
       </div>
-    </Link>
+    </StoryLink>
   );
 }
 
